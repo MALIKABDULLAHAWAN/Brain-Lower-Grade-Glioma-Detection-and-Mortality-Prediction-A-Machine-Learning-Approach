@@ -1,51 +1,25 @@
-# Brain-Lower-Grade-Glioma-Detection-and-Mortality-Prediction-A-Machine-Learning-Approach
+# Lower grade glioma: mortality prediction from clinical data
 
-A public repository under [MALIKABDULLAHAWAN](https://github.com/MALIKABDULLAHAWAN)'s profile.
+A notebook that predicts overall survival status (alive or deceased) from clinical records in a CPTAC 2020 brain tumour dataset, using random forests with scikit-learn.
 
-## Category
-**Machine Learning & AI**
+## What the notebook does
 
-## Project Overview
-This repository contains code and resources for **Brain Lower Grade Glioma Detection and Mortality Prediction A Machine Learning Approach**. 
-It represents a structured project built using modern practices in **Machine Learning & AI**.
+1. Cleans the clinical table: replaces placeholder values, imputes gaps, one-hot encodes categories and scales numbers.
+2. Trains a random forest, with and without class weighting.
+3. Tries feature selection and engineered features, SMOTE for the class imbalance, and grid and randomised search.
+4. Checks the model with 5-fold cross-validation and ROC and precision-recall curves.
 
-## Directory Structure & Key Files
-Below is a listing of the main files in this repository:
-- `MAIN.ipynb`
-- `README.md`
+## Read the results with care
 
-## Setup and Installation
+The notebook reports accuracy between about 92% (cross-validation) and 100% (test split). These numbers do **not** show that the model can predict mortality:
 
-### Prerequisites
-Make sure you have the following installed on your local environment:
-- For Python/ML: Python 3.8+ (pip, virtualenv)
-- For Web/JS: Node.js 16+ & npm/yarn
-- For C++: g++ (supporting C++17 or later) or CMake
+- The features include overall survival months, which is only known after the outcome and leaks it.
+- The dataset is small. The test split has 28 patients, only 3 of them deceased, so predicting "alive" for everyone already scores 89%.
 
-### Quick Start Guide
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/MALIKABDULLAHAWAN/Brain-Lower-Grade-Glioma-Detection-and-Mortality-Prediction-A-Machine-Learning-Approach.git
-   cd Brain-Lower-Grade-Glioma-Detection-and-Mortality-Prediction-A-Machine-Learning-Approach
-   ```
+A fair version would drop the survival-time columns, keep preprocessing inside the cross-validation folds and report recall on the deceased class.
 
-2. **Configure environment or dependencies:**
-   * **For Python:**
-     ```bash
-     python -m venv venv
-     source venv/bin/activate  # On Windows use `venv\Scripts\activate`
-     if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-     ```
-   * **For Node.js / JavaScript:**
-     ```bash
-     npm install
-     ```
-   * **For C++ / CMake:**
-     ```bash
-     mkdir build && cd build
-     cmake ..
-     cmake --build .
-     ```
+## Run it
 
-## Continuous Integration
-This repository is configured with GitHub Actions to automatically run verification checks and builds on every pull request or push.
+Open `MAIN.ipynb` in Jupyter or Colab. The data file (`brain_cptac_2020_clinical_data.csv`) is not included, so place your own copy beside the notebook.
+
+Libraries: pandas, NumPy, scikit-learn, imbalanced-learn, matplotlib, seaborn.
